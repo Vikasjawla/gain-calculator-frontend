@@ -1,0 +1,80 @@
+/* Gain per-page calculators - styling. Pair with gain-calc-pages.js.
+   The card matches the Free Claim Check card (gain-claim-check.css): cream outer card,
+   white body, olive/sage palette, orange primary button. Sits in the green .gcc-shell hero
+   (gain-shell.css). Fonts come from the Webflow site; nothing bundled.
+   Everything is scoped to .gain-calc-page so Webflow's global h2/p/label/a styles don't leak in. */
+.gain-calc-page{max-width:760px;margin:0 auto;padding:28px 28px 20px;box-sizing:border-box;background:#F5F1E6;border-radius:16px;box-shadow:0 1px 2px rgba(28,38,26,.04),0 8px 24px rgba(28,38,26,.08);font-family:Graphik,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;font-weight:400;color:#2D3A2A;line-height:1.5;text-align:left}
+.gain-calc-page *,.gain-calc-page *::before,.gain-calc-page *::after{box-sizing:border-box}
+.gain-calc-page h2,.gain-calc-page p,.gain-calc-page ul,.gain-calc-page li{font-family:inherit;text-transform:none;letter-spacing:normal;margin:0;padding:0}
+.gain-calc-page label{margin:0;font-weight:inherit}
+
+.gcp-meta{margin:0 0 10px!important;font-size:12px;font-weight:600;letter-spacing:.06em!important;text-transform:uppercase!important;color:#5F6B5C}
+.gcp-title{margin:0 0 18px!important;font-family:"Allroundgothic Semi","All Round Gothic",Graphik,sans-serif!important;font-size:26px;line-height:1.25;font-weight:600;color:#111}
+
+.gcp-form,.gcp-result{background:#fff;padding:24px;border-radius:14px;border:1px solid #E8E2CC}
+.gcp-result{margin-top:16px}
+.gcp-fg{margin-bottom:18px}
+.gcp-label{display:block;margin-bottom:8px;font-size:15px;font-weight:600;color:#1F2A1D}
+.gcp-opt{font-weight:400;color:#5F6B5C;font-size:13px}
+.gcp-help{margin:-4px 0 8px!important;font-size:13px;color:#5F6B5C}
+.gcp-input{display:block;width:100%;min-height:48px;margin:0;padding:12px 14px;border:1px solid #D9D3BE;border-radius:10px;font:inherit;font-size:16px;line-height:1.4;background:#fff;color:#1F2A1D;box-shadow:none}
+.gcp-input:hover{border-color:#B9B29A}
+.gcp-input:focus{outline:none;border-color:#365E32;box-shadow:0 0 0 3px rgba(54,94,50,.15)}
+.gcp-fg-err .gcp-input{border-color:#B3321F;background:#FFF8F6}
+.gcp-err{margin:6px 0 0!important;font-size:13px;color:#B3321F;font-weight:600}
+.gcp-banner{background:#FFF8F6;border:1px solid #F0C9C0;border-left:4px solid #B3321F;color:#8A2617;padding:12px 14px;border-radius:10px;margin-bottom:18px;font-size:14px;font-weight:600}
+.gcp-banner a{color:inherit}
+
+/* Primary action matches the Claim Check's orange Continue button. */
+.gcp-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 24px;border:0;border-radius:12px;background:#FF8343;color:#fff;font:600 16px/1 Graphik,-apple-system,"Segoe UI",sans-serif;cursor:pointer;text-decoration:none;text-align:center;transition:filter .15s,transform .1s}
+.gcp-btn:hover{filter:brightness(.94);color:#fff}
+.gcp-btn:active{transform:translateY(1px)}
+.gcp-btn:focus-visible{outline:3px solid rgba(54,94,50,.4);outline-offset:2px}
+.gcp-btn:disabled{background:#F3B999;cursor:not-allowed;filter:none}
+.gcp-form .gcp-btn{margin-top:4px}
+
+.gcp-sec{margin:26px 0 14px!important;padding-top:18px!important;border-top:1px solid #EFEBDB;font-size:12px;font-weight:600;letter-spacing:.06em!important;text-transform:uppercase!important;color:#365E32}
+.gcp-form>.gcp-sec:first-child{margin-top:0!important;padding-top:0!important;border-top:0}
+.gcp-narrow{max-width:240px}
+.gcp-check{display:flex!important;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#1F2A1D;cursor:pointer}
+.gcp-check input{width:18px;height:18px;margin:0;accent-color:#365E32;cursor:pointer}
+.gcp-hero-u{font-size:18px;font-family:Graphik,sans-serif;opacity:.85}
+
+.gcp-hero{background:#365E32;color:#fff;padding:22px;border-radius:12px;text-align:center;margin-bottom:16px}
+.gcp-hero-l{margin:0 0 4px!important;font-size:12px;text-transform:uppercase!important;letter-spacing:.06em!important;opacity:.85;font-weight:600}
+.gcp-hero-n{margin:0!important;font-family:"Allroundgothic Semi","All Round Gothic",Graphik,sans-serif!important;font-weight:600;font-size:40px;line-height:1.15;letter-spacing:-.01em!important;color:#fff}
+.gcp-hero-r{margin:6px 0 0!important;font-size:15px;opacity:.9;font-weight:600}
+.gcp-note{font-size:14px;color:#5F6B5C;margin:0 0 14px!important}
+
+.gcp-heads{list-style:none!important;margin:0 0 14px!important;padding:0!important;border-top:1px solid #EFEBDB}
+.gcp-heads li{display:flex;justify-content:space-between;gap:16px;padding:10px 0!important;border-bottom:1px solid #EFEBDB;font-size:14px;font-weight:600;color:#1F2A1D}
+.gcp-heads li>span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gcp-heads small{display:block;font-weight:400;color:#5F6B5C;font-size:12px}
+.gcp-head-zero{color:#8A9387!important}
+.gcp-tip{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#E8E2CC;color:#5F6B5C;font-size:11px;cursor:help}
+
+.gcp-method{font-size:12px;color:#5F6B5C;margin:0 0 14px!important}
+.gcp-warn{background:#FFF8E1;border:1px solid #F1DFA6;color:#5C4A12;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.55;margin-bottom:10px}
+
+.gcp-bridge{background:#EEF4EC;border:1px solid #C9DDC5;border-radius:12px;padding:18px;text-align:center;margin:18px 0}
+.gcp-bridge p{margin:0 0 12px!important;font-size:15px;font-weight:600;color:#365E32}
+.gcp-btn-bridge{background:#365E32}
+.gcp-btn-bridge:hover{filter:none;background:#274621}
+
+.gcp-email{margin:0 0 18px}
+.gcp-email-row{display:flex;gap:8px}
+.gcp-email-row .gcp-btn{width:auto;flex:0 0 auto}
+.gcp-email-msg{font-size:13px;color:#365E32;margin:6px 0 0!important}
+
+.gcp-disclaimer{font-size:12px;line-height:1.5;color:#5F6B5C;margin:0 0 14px!important;text-align:center}
+.gcp-phone{display:block;text-align:center;padding:14px;border:1px solid #D9D3BE;border-radius:12px;color:#365E32!important;font-weight:600;font-size:16px;text-decoration:none!important;background:#fff}
+.gcp-phone:hover{border-color:#365E32;background:#EEF4EC}
+
+@media (max-width:600px){
+  .gcp-narrow{max-width:none}
+  .gain-calc-page{padding:20px 12px 16px;border-radius:12px}
+  .gcp-form,.gcp-result{padding:20px 16px;border-radius:12px}
+  .gcp-title{font-size:22px}
+  .gcp-hero-n{font-size:30px}
+  .gcp-email-row{flex-direction:column}
+}

@@ -1,0 +1,94 @@
+/* Green split hero shared by the calculator hubs and calculator pages.
+   Copied verbatim from the published Free Claim Check hub (gain-lawyers-2.webflow.io/free-claim-check),
+   then calculator-network additions at the end. Keep the copied block in sync with that page. */
+
+.gcc-crumbs{position:relative;z-index:5;background:#365E32}
+.gcc-crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;max-width:1280px;margin:0 auto;padding:20px 40px 0;list-style:none;font-size:14px;color:#fff}
+.gcc-crumbs li{display:flex;align-items:center}
+.gcc-crumbs li+li::before{content:"/";margin:0 12px;opacity:.6}
+.gcc-crumbs a{color:#fff;opacity:.8;text-decoration:none}
+.gcc-crumbs a:hover{opacity:1;text-decoration:underline}
+.gcc-crumbs [aria-current]{font-weight:500}
+.gcc-shell{padding:28px 40px 40px;background:#365E32;color:#fff}
+.gcc-shell .gcc-shell__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,610px);gap:72px;max-width:1280px;margin:0 auto;align-items:start}
+.gcc-shell .gcc-shell__in>.w-embed{display:none}
+.gcc-shell .gcc-hero{grid-column:1;grid-row:1;max-width:none;margin:0;position:sticky;top:32px;align-self:start}
+.gcc-shell .gcc-shell__in>.gcc-stage{grid-column:2;grid-row:1}
+.gcc-shell .gcc-h1{margin:0 0 14px;color:#fff;font:600 clamp(30px,3.2vw,46px)/1.08 "Allroundgothic Semi","All Round Gothic",Graphik,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+.gcc-shell .gcc-sub{margin:0;max-width:640px;font-size:17px;line-height:1.5;color:#fff;opacity:.9}
+.gcc-shell .gcc-benefits{display:flex;flex-direction:column;gap:10px;margin:20px 0 0;padding:0;list-style:none;color:#fff;font-size:16px;font-weight:500;line-height:1.3}
+.gcc-shell .gcc-benefits li{display:flex;align-items:center;gap:10px;margin:0;padding:0}
+.gcc-shell .gcc-benefits li::before{content:"";flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#FF8343 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+.gcc-shell .gcc-stage{min-width:0}
+.gcc-shell .gcc-stage .gain-claim-check{margin:0 auto;box-shadow:none;border-radius:16px}
+.gcc-shell .gcc-change{display:inline-block;margin:0 0 12px;color:#fff;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.gcc-shell .gcc-change:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+.gain-claim-check .gcc-pk-meta{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5F6B5C}
+.gain-claim-check .gcc-pk-q{margin:0 0 20px;font-family:"Allroundgothic Semi","All Round Gothic",Graphik,-apple-system,"Segoe UI",sans-serif;font-size:26px;line-height:1.25;font-weight:600;color:#111}
+.gcc-pk-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gcc-pk-opt{position:relative;display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 14px;border:1px solid #D9D3BE;border-radius:12px;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.gcc-pk-opt:hover{border-color:#365E32}
+.gcc-pk-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.gcc-pk-ico{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#EEF4EC;color:#365E32;transition:background .15s,color .15s}
+.gcc-pk-ico svg{width:28px;height:28px}
+.gain-claim-check .gcc-pk-l{font-size:15px;font-weight:600;line-height:1.25;color:#111}
+.gcc-pk-opt-sel{border-color:#365E32;box-shadow:0 0 0 2px #365E32}
+.gcc-pk-opt-sel .gcc-pk-ico{background:#FF8343;color:#fff}
+.gcc-pk-opt:has(input:focus-visible){outline:3px solid rgba(54,94,50,.35);outline-offset:2px}
+.gcc-pk-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;padding:17px 24px;border:0;border-radius:12px;background:#FF8343;color:#fff;font:600 16px/1 Graphik,-apple-system,"Segoe UI",sans-serif;cursor:pointer;transition:filter .15s,transform .1s}
+.gcc-pk-go:hover{filter:brightness(.94)}
+.gcc-pk-go:active{transform:translateY(1px)}
+.gcc-pk-go:focus-visible{outline:3px solid rgba(54,94,50,.4);outline-offset:2px}
+.gain-claim-check .gcc-pk-note{margin:16px 0 0;text-align:center;font-size:13px;line-height:1.6;color:#5F6B5C}
+.gcc-sib{max-width:760px;margin:32px auto 0;color:#fff}
+.gcc-sib h2{margin:0 0 14px;color:#fff;font:600 14px/1.3 Graphik,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.gcc-sib ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.gcc-sib li{margin:0;padding:0}
+.gcc-sib a{display:inline-block;padding:10px 18px;border:1px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font-size:15px;font-weight:500;text-decoration:none;transition:background .15s,color .15s}
+.gcc-sib a:hover{background:#fff;color:#365E32}
+.gcc-sib a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (min-width:992px){
+.gcc-shell .gcc-stage .gain-claim-check{padding:16px 24px 12px}
+.gcc-shell .gcc-stage .gcc-body{padding:16px 22px}
+.gcc-shell .gcc-stage .gcc-header{margin-bottom:8px}
+.gcc-shell .gcc-stage .gain-claim-check .gcc-title{font-size:22px}
+.gcc-shell .gcc-stage .gcc-progress{margin-bottom:30px}
+.gcc-shell .gcc-stage .gain-claim-check .gcc-h{font-size:20px;margin-bottom:6px}
+.gcc-shell .gcc-stage .gcc-h+.gcc-opts{margin-top:12px}
+.gcc-shell .gcc-stage .gcc-opts{gap:8px}
+.gcc-shell .gcc-stage .gcc-opt{min-height:46px;padding:9px 14px}
+.gcc-shell .gcc-stage .gain-claim-check .gcc-pk-q{margin-bottom:14px}
+.gcc-shell .gcc-stage .gcc-pk-opt{min-height:60px;padding:8px 14px}
+.gcc-shell .gcc-stage .gcc-pk-go{margin-top:16px;padding:15px 24px}
+.gcc-shell .gcc-stage .gain-claim-check .gcc-pk-note{margin-top:12px}
+}
+@media (max-width:991px){
+.gcc-crumbs ol{padding:20px 20px 0}
+.gcc-shell{padding:32px 16px 64px}
+.gcc-shell .gcc-shell__in{grid-template-columns:minmax(0,1fr);gap:32px}
+.gcc-shell .gcc-hero,.gcc-shell .gcc-shell__in>.gcc-stage{grid-column:1;grid-row:auto}
+.gcc-shell .gcc-hero{position:static}
+.gcc-shell .gcc-h1{margin-bottom:20px}
+.gcc-shell .gcc-benefits{margin-top:28px;gap:14px}
+}
+@media (max-width:520px){.gcc-pk-opts{grid-template-columns:minmax(0,1fr)}}
+/* Step indicator: first and last numbers and labels line up with the card edges */
+@media (min-width:601px){
+.gain-claim-check .gcc-progress{margin-left:0;margin-right:0}
+.gain-claim-check .gcc-pstep:first-child .gcc-plabel{left:0;transform:none}
+.gain-claim-check .gcc-pstep:last-child .gcc-plabel{left:auto;right:0;transform:none}
+.gcc-shell .gcc-stage .gcc-sub{max-width:none}
+}
+
+/* ---- Calculator network additions ---- */
+/* Hub tiles are links straight to each calculator (no Continue step). */
+.gain-claim-check a.gcc-pk-opt{text-decoration:none;color:inherit}
+.gain-claim-check a.gcc-pk-opt:focus-visible{outline:3px solid rgba(54,94,50,.35);outline-offset:2px}
+.gain-claim-check .gcc-pk-group{margin:20px 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5F6B5C}
+.gain-claim-check .gcc-pk-group:first-of-type{margin-top:0}
+.gcc-shell .gcc-stage .gain-calc-page{box-shadow:none}
+/* Hub: tiles are buttons that open a calculator in place; "All calculators" returns to them. */
+.gain-claim-check button.gcc-pk-opt{width:100%;font:inherit;text-align:left;color:inherit;-webkit-appearance:none;appearance:none}
+.gain-claim-check button.gcc-pk-opt:focus-visible{outline:3px solid rgba(54,94,50,.35);outline-offset:2px}
+#gch-picker[hidden]{display:none}
+.gcc-shell button.gcc-change{background:none;border:0;padding:0;font-family:inherit;cursor:pointer}

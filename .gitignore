@@ -1,0 +1,4 @@
+# dist/ holds generated Webflow snippets; the hub ones embed brand icons not cleared for publishing.
+dist/
+__pycache__/
+.DS_Store

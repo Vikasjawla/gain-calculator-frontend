@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Gain calculators - local test</title>
+  <!-- Site fonts + the Webflow knee-eyebrow class, so the local page looks like Webflow. -->
+  <style>
+    @font-face{font-family:Graphik;src:url(https://cdn.prod.website-files.com/67e095d6217c5d90196610ac/6a84d5dec5d51e7267f83390_graphikbold-webfont.woff2)format("woff2");font-weight:700}
+    @font-face{font-family:Graphik;src:url(https://cdn.prod.website-files.com/67e095d6217c5d90196610ac/6a84d5de92bb3ba3c7b7a02e_graphikregular-webfont.woff2)format("woff2");font-weight:400}
+    @font-face{font-family:Graphik;src:url(https://cdn.prod.website-files.com/67e095d6217c5d90196610ac/6a84d5de918df8c60a30e74d_graphikmedium-webfont.woff2)format("woff2");font-weight:500}
+    @font-face{font-family:Graphik;src:url(https://cdn.prod.website-files.com/67e095d6217c5d90196610ac/6a84d5de6c2e9dcaa0a9e4c4_graphiksemibold-webfont.woff2)format("woff2");font-weight:600}
+    @font-face{font-family:"Allroundgothic Semi";src:url(https://cdn.prod.website-files.com/67e095d6217c5d90196610ac/6a84d5dead91b10ced86f729_allroundgothic-semi-webfont.woff2)format("woff2");font-weight:600}
+    body{margin:0;font-family:Graphik,sans-serif;background:#fff}
+    .knee-eyebrow{letter-spacing:.08em;text-transform:uppercase;font-size:.875rem;font-weight:600}
+    .w-embed:empty{display:none}
+  </style>
+</head>
+<body>
+  <!-- ?page=calc (default) | pi | wc ; calc pages also take &calc=<slug> and &email=1 -->
+  <nav class="gcc-crumbs" aria-label="Breadcrumb"><ol id="crumbs"></ol></nav>
+  <div class="gcc-shell"><div class="gcc-shell__in">
+    <div class="w-embed" id="shell"></div>
+    <div class="gcc-hero">
+      <h1 class="gcc-h1" id="h1"></h1>
+      <p class="knee-eyebrow">Free &middot; No sign-up</p>
+      <p class="gcc-sub" id="sub"></p>
+      <div class="w-embed"><ul class="gcc-benefits"><li>No sign-up and no contact details needed</li><li>Uses current 2026-27 Queensland figures</li><li>Led by an accredited specialist</li></ul></div>
+    </div>
+    <div class="gcc-stage" id="stage"></div>
+  </div></div>
+  <script>
+    var q=new URLSearchParams(location.search), page=q.get('page')||'calc';
+    var COPY={
+      calc:['Pain and Suffering Compensation Calculator','Estimate the general damages (pain and suffering) part of a Queensland injury claim.',['Home','Personal Injury Calculators','Pain and Suffering']],
+      pi:['Personal Injury Compensation Calculators','Estimate what a Queensland personal injury claim could be worth.',['Home','Guides & Resources','Personal Injury','Compensation Calculators']],
+      wc:['Workers Compensation Calculators','Work out WorkCover weekly payments, a permanent impairment lump sum, or common law damages.',['Home','Guides & Resources','Workers Compensation Calculators']]
+    }[page];
+    document.getElementById('h1').textContent=COPY[0];
+    document.getElementById('sub').textContent=COPY[1];
+    document.getElementById('crumbs').innerHTML=COPY[2].map(function(c,i,a){return i<a.length-1?'<li><a href="#">'+c+'</a></li>':'<li aria-current="page">'+c+'</li>';}).join('');
+    if(q.get('email'))window.GAIN_EMAIL_GUIDE_ENABLED=true;
+    function load(file,el){
+      return fetch('dist/'+file).then(function(r){return r.text();}).then(function(html){
+        el.innerHTML=html;
+        el.querySelectorAll('script').forEach(function(s){var n=document.createElement('script');n.textContent=s.textContent;s.replaceWith(n);});
+      });
+    }
+    // Local source files (not the jsDelivr snippets in dist/), so edits can be tested before pushing.
+    function css(href){var l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l);}
+    function calc(){css('gain-calc-pages.css');var s=document.createElement('script');s.src='gain-calc-pages.js';document.body.appendChild(s);}
+    css('gain-shell.css');
+    var stage=document.getElementById('stage');
+    if(page==='calc'){
+      stage.innerHTML='<div id="gain-calc" data-calc="'+(q.get('calc')||'pain-and-suffering')+'"></div>';
+      calc();
+    }else{
+      // Same order as the Webflow hub stage: picker embed, calculator mount, calculator script.
+      stage.innerHTML='<div class="w-embed"></div><div id="gain-calc"></div>';
+      load('hub-'+page+'.html',stage.firstChild).then(calc);
+    }
+  </script>
+</body>
+</html>
