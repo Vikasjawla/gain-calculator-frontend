@@ -92,3 +92,7 @@
 .gain-claim-check button.gcc-pk-opt:focus-visible{outline:3px solid rgba(54,94,50,.35);outline-offset:2px}
 #gch-picker[hidden]{display:none}
 .gcc-shell button.gcc-change{background:none;border:0;padding:0;font-family:inherit;cursor:pointer}
+/* Left column stays pinned below the site's 72px sticky header while the calculator scrolls past it.
+   Short screens fall back to scrolling normally so the pinned column is never cut off. */
+.gcc-shell .gcc-hero{top:96px}
+@media (min-width:992px) and (max-height:640px){.gcc-shell .gcc-hero{position:static}}

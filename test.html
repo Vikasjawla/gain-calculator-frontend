@@ -18,6 +18,8 @@
   </style>
 </head>
 <body>
+  <!-- Stand-in for the site's 72px sticky header, so scroll offsets behave as on Webflow. -->
+  <div style="position:sticky;top:0;z-index:10;height:72px;background:#2b4a28;color:#fff;display:flex;align-items:center;padding:0 40px;font-weight:600">Site header (sticky, 72px)</div>
   <!-- ?page=calc (default) | pi | wc ; calc pages also take &calc=<slug> and &email=1 -->
   <nav class="gcc-crumbs" aria-label="Breadcrumb"><ol id="crumbs"></ol></nav>
   <div class="gcc-shell"><div class="gcc-shell__in">

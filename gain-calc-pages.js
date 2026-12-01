@@ -1,4 +1,4 @@
-/* Gain compensation calculators (front end) v1.0.0
+/* Gain compensation calculators (front end) v1.0.1
    (c) 2026 Gain Lawyers Pty Ltd. All rights reserved.
    Spec: "Gain compensation calculator - per-page spec for Joel" (2026-11-18).
 
@@ -141,6 +141,22 @@ function fmt(n){return '$'+Math.round(n).toLocaleString('en-AU');}
 function fmt2(n){return '$'+Number(n).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function fmtR(lo,hi){return Math.round(lo)===Math.round(hi)?fmt(lo):fmt(lo)+' – '+fmt(hi);}
 function today(){return new Date().toISOString().slice(0,10);}
+
+// Bottom edge of the site's sticky header (whatever fixed/sticky element covers the top centre).
+function headerBottom(){
+  var els=document.elementsFromPoint(innerWidth/2,1);
+  for(var i=0;i<els.length;i++){var p=getComputedStyle(els[i]).position;if(p==='fixed'||p==='sticky')return els[i].getBoundingClientRect().bottom+16;}
+  return 16;
+}
+// Scroll only when el is hidden, and only far enough to show it below the sticky header.
+// toTop: jump so el's top is visible (opening/closing a calculator). Otherwise ease el fully into view.
+function reveal(el,toTop){
+  if(!el)return;
+  var r=el.getBoundingClientRect(),top=headerBottom(),y=null;
+  if(r.top<top||(toTop&&r.top>innerHeight-120))y=r.top-top;
+  else if(!toTop&&r.bottom>innerHeight)y=Math.min(r.top-top,r.bottom-innerHeight+24);
+  if(y!==null)window.scrollTo({top:window.scrollY+y,behavior:toTop?'auto':'smooth'});
+}
 
 var root,picker,cfg,calcType,state,errors,banner,blocked,loading,started,result,failure;
 
@@ -368,7 +384,7 @@ function submit(){
         track('calculator_error',{error_code:status||500,error_message:data.error||'Server error'});
       }
       render();
-      var r=root.querySelector('.gcp-result,.gcp-banner');if(r&&r.scrollIntoView)r.scrollIntoView({behavior:'smooth',block:'nearest'});
+      reveal(root.querySelector('.gcp-result .gcp-hero,.gcp-banner'));
     })
     .catch(function(err){
       loading=false;failure=true;result=null;
@@ -401,7 +417,7 @@ function open(slug){
 }
 function close(){
   cfg=null;root.innerHTML='';
-  if(picker){picker.hidden=false;picker.scrollIntoView({behavior:'smooth',block:'start'});}
+  if(picker){picker.hidden=false;reveal(picker,true);}
 }
 
 // ---- Events (delegated once on root) ---------------------------------------
@@ -453,7 +469,7 @@ function init(){
     picker.addEventListener('click',function(e){
       var t=e.target.closest&&e.target.closest('[data-open]');if(!t)return;
       e.preventDefault();
-      if(open(t.getAttribute('data-open'))){picker.hidden=true;root.scrollIntoView({behavior:'smooth',block:'start'});}
+      if(open(t.getAttribute('data-open'))){picker.hidden=true;reveal(root,true);}
     });
   }
   var slug=root.getAttribute('data-calc');
