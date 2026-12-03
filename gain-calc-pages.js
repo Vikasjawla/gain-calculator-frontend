@@ -1,4 +1,4 @@
-/* Gain compensation calculators (front end) v1.0.1
+/* Gain compensation calculators (front end) v1.0.2
    (c) 2026 Gain Lawyers Pty Ltd. All rights reserved.
    Spec: "Gain compensation calculator - per-page spec for Joel" (2026-11-18).
 
@@ -335,7 +335,8 @@ function resultHtml(r){
   html+='</ul>';
   if(x.adjusted)html+='<p class="gcp-method">The total is adjusted for how certain you are of your numbers and any share of fault, so it won’t equal the sum of the lines above.</p>';
   if(x.extra)html+='<p class="gcp-method">'+esc(x.extra)+'</p>';
-  html+='<p class="gcp-method">Based on '+esc(x.fy||'2026-27')+' Queensland figures from the Civil Liability Indexation Notice and WorkSafe QLD.</p>';
+  var fy=x.fy||'2026-27';  // spec 1.6 wording; the notice year is the first year of the figures used
+  html+='<p class="gcp-method">Based on '+esc(fy)+' Queensland figures from the Civil Liability Indexation Notice '+esc(fy.slice(0,4))+' and WorkSafe QLD.</p>';
   (r.warnings||[]).forEach(function(w){html+='<div class="gcp-warn">'+esc(w.message)+'</div>';});
   html+='<div class="gcp-bridge"><p>An estimate assumes your claim succeeds. The Free Claim Check tells you whether it’s likely to.</p>'+
     '<a class="gcp-btn gcp-btn-bridge" data-act="bridge" href="'+esc(bridgeHref(r))+'">Check my claim →</a></div>';
